@@ -30,6 +30,8 @@ import { routes as esignRoutes } from "./esign/routes.ts";
 import { SCHEMA as ESIGN_SCHEMA } from "./esign/schema.ts";
 import { routes as authRoutes } from "./auth/routes.ts";
 import { SCHEMA as AUTH_SCHEMA } from "./auth/schema.ts";
+import { routes as estateRoutes } from "./estate/routes.ts";
+import { SCHEMA as ESTATE_SCHEMA } from "./estate/schema.ts";
 
 export interface Module {
   name: string;
@@ -57,4 +59,6 @@ export const modules: Module[] = [
   { name: "esign", routes: esignRoutes, schema: ESIGN_SCHEMA },
   // Sign-in, accounts and matter access. The server checks permissions before every route (src/auth/guard.ts).
   { name: "auth", routes: authRoutes, schema: AUTH_SCHEMA },
+  // Estate planning suite (intake, vault, Kansas drafting, administration, adaptive timeline, Clio/WealthCounsel sync).
+  { name: "estate", routes: estateRoutes, schema: ESTATE_SCHEMA },
 ];
