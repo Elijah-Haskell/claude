@@ -15,3 +15,4 @@
 @media (max-width: 640px) {
   .estate-grid { grid-template-columns: 1fr; }
 }
+.estate-tabs .tabs { flex-wrap: wrap; row-gap: 2px; }
