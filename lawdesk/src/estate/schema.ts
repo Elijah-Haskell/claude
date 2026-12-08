@@ -562,6 +562,25 @@ CREATE TABLE IF NOT EXISTS estate_draft_events (
 CREATE INDEX IF NOT EXISTS estate_draft_events_draft ON estate_draft_events(draft_id, id);
 
 -- [administration]
+-- Per-administration overrides of facts the timeline otherwise works out from the file
+-- (surviving spouse, trust, springing POA, the estate's first tax year end ...). JSON object.
+CREATE TABLE IF NOT EXISTS estate_admin_facts (
+  administration_id INTEGER PRIMARY KEY REFERENCES estate_administrations(id) ON DELETE CASCADE,
+  facts TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+);
+-- More about a timeline row: the note given when it was marked done / not applicable / waived, who
+-- did it, whether it was marked done automatically by a recorded event, its calendar entry, and the
+-- last computed details (so a row that no longer applies can still be shown as it was).
+CREATE TABLE IF NOT EXISTS estate_timeline_meta (
+  timeline_id INTEGER PRIMARY KEY REFERENCES estate_timeline(id) ON DELETE CASCADE,
+  note TEXT,
+  status_by INTEGER REFERENCES users(id),
+  status_at TEXT,
+  auto_done INTEGER NOT NULL DEFAULT 0,
+  cal_event_id INTEGER,                     -- cal_events(id), when added to the calendar
+  details TEXT NOT NULL DEFAULT '{}'
+);
 
 -- [sync]
 `;

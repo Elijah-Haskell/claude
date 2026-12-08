@@ -14,6 +14,7 @@ import { canStoreSecrets } from "./crypto.ts";
 import { seedQuestionnaire } from "./questionnaire/seed.ts";
 import { seedAcquisition } from "./acquisition/seed.ts";
 import { seedDrafting } from "./drafting/seed.ts";
+import { seedAdministration } from "./timeline/demo.ts";
 
 export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: number; riley?: number; sam?: number } }) {
   const est = new Estate(db);
@@ -151,7 +152,7 @@ export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: numb
   seedQuestionnaire(db, { today: t, hayes: hayes.id, users: opts.users });
   seedAcquisition(db, { householdId: hayes.id, userId: opts.users.jordan, today: t });
   seedDrafting(db, { householdId: hayes.id, personId: robert.id, userId: opts.users.jordan, today: t });
-  // [administration seed]
+  seedAdministration(db, { today: t, users: opts.users, hayes: hayes.id, olsen: olsen.id });
   // [sync seed]
   return { hayes: hayes.id, olsen: olsen.id };
 }
