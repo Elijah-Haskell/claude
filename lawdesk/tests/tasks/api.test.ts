@@ -347,7 +347,7 @@ test("the demo seed loads through the engine and serves sensible screens", async
   const s = await start({ today: "2026-11-17" });
   const r = seed(s.db, "2026-11-17");
   const matters = await s.ok("GET", "/api/matters");
-  assert.equal(matters.length, 15);
+  assert.equal(matters.length, 16); // 15, plus the Hayes estate-plan matter the estate vault seed opens for its files
   assert.ok(matters.every((m: any) => m.stage_name), "every open matter has a stage");
   assert.ok(matters.every((m: any) => m.attorney_name), "every open matter has a responsible attorney");
   const closed = await s.ok("GET", "/api/matters?status=closed");
