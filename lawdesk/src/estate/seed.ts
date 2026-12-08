@@ -152,8 +152,9 @@ export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: numb
   // Each area may add demo data for these files below, one call per area.
   seedQuestionnaire(db, { today: t, hayes: hayes.id, users: opts.users });
   seedAcquisition(db, { householdId: hayes.id, userId: opts.users.jordan, today: t });
-  seedDrafting(db, { householdId: hayes.id, personId: robert.id, userId: opts.users.jordan, today: t });
   seedAdministration(db, { today: t, users: opts.users, hayes: hayes.id, olsen: olsen.id });
   seedEstateSync(db, { hayes: hayes.id });
+  // Last: drafts are stamped with a hash of the file, so nothing may change the Hayes file after this.
+  seedDrafting(db, { householdId: hayes.id, personId: robert.id, userId: opts.users.jordan, today: t });
   return { hayes: hayes.id, olsen: olsen.id };
 }
