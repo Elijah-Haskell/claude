@@ -11,6 +11,7 @@ import type { DB } from "../db.ts";
 import { addDays, type ISODate } from "../dates.ts";
 import { Estate, nowIso } from "./store.ts";
 import { canStoreSecrets } from "./crypto.ts";
+import { seedDrafting } from "./drafting/seed.ts";
 
 export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: number; riley?: number; sam?: number } }) {
   const est = new Estate(db);
@@ -147,7 +148,7 @@ export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: numb
   // Each area may add demo data for these files below, one call per area.
   // [questionnaire seed]
   // [acquisition seed]
-  // [drafting seed]
+  seedDrafting(db, { householdId: hayes.id, personId: robert.id, userId: opts.users.jordan, today: t });
   // [administration seed]
   // [sync seed]
   return { hayes: hayes.id, olsen: olsen.id };
