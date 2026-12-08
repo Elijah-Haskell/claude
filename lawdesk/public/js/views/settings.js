@@ -75,6 +75,8 @@ export async function settingsView() {
   );
   // Intake has its own settings pages.
   nav.append(h("a", { href: "#/settings/intake-forms" }, icon("inbox", { size: 16 }), "Intake forms"), h("a", { href: "#/settings/booking" }, icon("calendar-days", { size: 16 }), "Booking availability"), h("a", { href: "#/settings/import-clio" }, icon("archive", { size: 16 }), "Import from Clio"));
+  // Estate planning: two-way sync with Clio and WealthCounsel.
+  nav.append(h("a", { href: "#/settings/estate-sync" }, icon("refresh-cw", { size: 16 }), "Clio and WealthCounsel sync"));
   const body = h("div.settings-body");
   const emailSection = emailSettingsSection(); // loads its own data; kept across redraws
 

@@ -35,6 +35,10 @@ import { templatesSettingsView } from "./views/templates.js";
 import { intakeBoardView, intakeListView, intakeReportsView, leadView } from "./views/leads.js";
 import { intakeFormsView, intakeFormEditView, bookingSettingsView } from "./views/intake-settings.js";
 import { clioImportView } from "./views/clio_import.js";
+import { estateListView } from "./views/estate/list.js";
+import { householdView } from "./views/estate/household.js";
+import { questionnairesView, questionnaireEditView } from "./views/estate/questionnaires.js";
+import { estateSyncSettingsView } from "./views/estate/sync-settings.js";
 
 export const NAV = [
   { href: "#/home", label: "Home", key: "h", icon: "home", section: "Work" },
@@ -43,6 +47,7 @@ export const NAV = [
   { href: "#/matters", label: "Matters", key: "a", icon: "matters", section: "Practice" },
   { href: "#/calendar", label: "Calendar", key: "l", icon: "calendar", section: "Work" },
   { href: "#/intake", label: "Intake", key: "i", icon: "intake", section: "Work" },
+  { href: "#/estate", label: "Estate planning", key: "x", icon: "vault", section: "Practice" },
   { href: "#/contacts", label: "Contacts", key: "p", icon: "contacts", section: "Practice" },
   { href: "#/conflicts", label: "Conflict check", key: "k", icon: "conflicts", section: "Practice" },
   { href: "#/documents", label: "Documents", key: "e", icon: "documents", section: "Practice" },
@@ -95,6 +100,11 @@ export const ROUTES = [
   [/^#\/settings\/intake-forms\/(new|\d+)$/, () => intakeFormEditView],
   [/^#\/settings\/booking$/, () => bookingSettingsView],
   [/^#\/settings\/import-clio(?:\?.*)?$/, () => clioImportView],
+  [/^#\/estate$/, () => estateListView],
+  [/^#\/estate\/questionnaires$/, () => questionnairesView],
+  [/^#\/estate\/questionnaires\/(new|\d+)$/, () => questionnaireEditView],
+  [/^#\/settings\/estate-sync$/, () => estateSyncSettingsView],
+  [/^#\/estate\/(\d+)(?:\/([a-z-]+))?$/, () => householdView],
   [/^#\/account$/, () => accountView],
 ];
 

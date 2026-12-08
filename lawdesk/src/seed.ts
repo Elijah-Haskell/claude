@@ -30,6 +30,9 @@ import { Documents } from "./documents/documents.ts";
 import { existingDocuments } from "./documents/routes.ts";
 import { seedDocuments } from "./documents/seed.ts";
 import { seedIntake } from "./intake/seed.ts";
+import { seedEstate } from "./estate/seed.ts";
+import { SCHEMA as ESTATE_SCHEMA } from "./estate/schema.ts";
+import { SCHEMA as DOCUMENTS_SCHEMA } from "./documents/schema.ts";
 import { SCHEMA as CALENDAR_SCHEMA } from "./calendar/schema.ts";
 
 export const DEMO_NOTE = "Fictional demo data. Not a real client.";
@@ -860,6 +863,10 @@ export function seed(db: DB, realToday: ISODate = todayIn()) {
     seedDocuments(existingDocuments(db) ?? new Documents(db, { today: () => now }), db, { users: { jordan, riley, sam, casey }, matters: { m1, m2, m3, m4, m5, m6 } });
     // Intake: leads in every pipeline stage, a web form, consultation hours.
     seedIntake(db, { today: realToday, users: { jordan, riley, sam, casey } });
+    // Estate planning: a couple in review, an estate in administration, a new client.
+    db.exec(DOCUMENTS_SCHEMA);
+    db.exec(ESTATE_SCHEMA);
+    seedEstate(db, { today: realToday, users: { jordan, riley, sam } });
     stampActivity();
     db.exec("COMMIT");
     return {

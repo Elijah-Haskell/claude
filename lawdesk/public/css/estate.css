@@ -1,0 +1,18 @@
+/* Estate planning screens. Uses only the tokens defined in app.css. */
+.estate-tabs { margin: var(--sp-2) 0 var(--sp-4); overflow-x: auto; }
+.estate-panel { min-height: 200px; }
+.estate-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+.estate-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--sp-4); }
+.estate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); }
+.estate-grid .wide, .estate-grid .estate-check.wide { grid-column: 1 / -1; }
+.estate-check { display: flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-sm); }
+.estate-form .spacer { flex: 1; }
+.estate-client + .estate-client { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--border); }
+.estate-client h3 { display: flex; gap: var(--sp-2); align-items: center; margin: 0 0 var(--sp-2); font-size: var(--fs-md, 1rem); }
+.estate-gaps, .estate-upcoming { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.estate-editor .row-actions { display: flex; gap: var(--sp-2); justify-content: center; }
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4); }
+@media (max-width: 640px) {
+  .estate-grid { grid-template-columns: 1fr; }
+}
+.estate-tabs .tabs { flex-wrap: wrap; row-gap: 2px; }
