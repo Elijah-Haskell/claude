@@ -493,6 +493,13 @@ CREATE TABLE IF NOT EXISTS estate_sync_settings (
 -- Each area adds its own extra tables only inside its own section below.
 
 -- [questionnaire]
+-- Client portal requests by address (hashed), for rate limits: 'bad' = wrong or expired link, 'write' = a save.
+CREATE TABLE IF NOT EXISTS estate_portal_hits (
+  ip_hash TEXT NOT NULL,
+  at INTEGER NOT NULL,                      -- epoch milliseconds
+  outcome TEXT NOT NULL CHECK (outcome IN ('bad','write','limited'))
+);
+CREATE INDEX IF NOT EXISTS estate_portal_hits_ip ON estate_portal_hits(ip_hash, at);
 
 -- [acquisition]
 
