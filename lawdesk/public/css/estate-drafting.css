@@ -1,0 +1,85 @@
+/* Estate drafting tab. Uses only the tokens defined in app.css. */
+.ksd-generate { display: flex; flex-direction: column; gap: var(--sp-4); }
+.ksd-section-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.ksd-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-3); }
+.ksd-typegroup { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3) var(--sp-3); margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.ksd-typegroup legend { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 0 var(--sp-1); }
+.ksd-type { display: flex; gap: var(--sp-2); align-items: flex-start; padding: 6px var(--sp-2); border-radius: var(--r-sm); cursor: pointer; }
+.ksd-type:hover { background: var(--surface-hover); }
+.ksd-type input { margin-top: 3px; }
+.ksd-type-text { display: flex; flex-direction: column; }
+.ksd-type-label { font-size: var(--fs-sm); color: var(--text); }
+.ksd-type-hint { font-size: var(--fs-xs); color: var(--muted); }
+.ksd-asset-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ksd-asset-list .pill { margin-left: var(--sp-2); }
+.ksd-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3) var(--sp-4); padding-top: var(--sp-3); align-items: end; }
+.ksd-options input[type="number"] { max-width: 120px; }
+.ksd-more > summary, .ksd-old > summary, .ksd-precheck > summary { cursor: pointer; font-size: var(--fs-sm); color: var(--text-2); }
+.ksd-precheck { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); }
+.ksd-precheck[open] > summary { margin-bottom: var(--sp-2); }
+.ksd-old { padding: 0 var(--sp-1); }
+.ksd-flags { display: inline-flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
+
+.ksd-warnings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.ksd-warnings.compact { gap: 6px; }
+.ksd-w { display: grid; grid-template-columns: 84px 1fr; gap: var(--sp-2); align-items: start; font-size: var(--fs-sm); line-height: var(--lh); }
+.ksd-w .pill { justify-self: start; }
+.ksd-cite { font-size: var(--fs-xs); white-space: nowrap; }
+
+.ksd-viewhead { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.ksd-viewtitle { flex: 1 1 320px; min-width: 0; }
+.ksd-viewtitle h2 { margin: 0 0 4px; font-size: var(--fs-lg); }
+.ksd-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.ksd-hint { font-size: var(--fs-sm); color: var(--muted); }
+.ksd-view { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-4); align-items: start; }
+.ksd-side { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.ksd-paper-wrap { background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-6) var(--sp-4); overflow: auto; max-height: calc(100vh - 220px); position: sticky; top: var(--sp-4); }
+
+/* The document itself: a Letter page in Times, like the Word file. */
+.ksd-paper { background: var(--gray-0); color: var(--gray-900); max-width: 8.5in; margin: 0 auto; padding: 1in; box-shadow: var(--shadow-md); font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; }
+.ksd-paper .ksd-title { text-align: center; font-size: 14pt; font-weight: 700; margin: 0 0 6pt; line-height: 1.35; }
+.ksd-paper .ksd-sub { text-align: center; margin: 0 0 18pt; }
+.ksd-paper .ksd-h { text-align: center; font-size: 12pt; font-weight: 700; margin: 18pt 0 8pt; }
+.ksd-paper .ksd-p { margin: 0 0 10pt; text-align: justify; }
+.ksd-paper .ksd-p.bold { font-weight: 700; }
+.ksd-paper .indent-1 { margin-left: .5in; }
+.ksd-paper .indent-2 { margin-left: 1in; }
+.ksd-paper .indent-3 { margin-left: 1.5in; }
+.ksd-paper .ksd-sig { margin: 26pt 0 10pt; width: 3.4in; }
+.ksd-paper .ksd-sig-line { border-bottom: 1px solid var(--gray-900); height: 18pt; }
+.ksd-paper .ksd-sig-label, .ksd-paper .ksd-sig-extra { font-size: 10pt; }
+.ksd-paper .ksd-initial { margin: 0 0 4pt .5in; }
+.ksd-paper .ksd-initial span { margin-right: 10pt; }
+.ksd-paper .ksd-placeholder { background: var(--warning-bg); border: 1px dashed var(--warning-border); border-radius: var(--r-xs); padding: 6pt 8pt; font-family: var(--font); font-size: var(--fs-sm); color: var(--text); }
+.ksd-paper .ksd-note { background: var(--info-bg); border-left: 3px solid var(--info); padding: 4pt 8pt; font-family: var(--font); font-size: var(--fs-xs); color: var(--text-2); margin: 0 0 10pt; }
+.ksd-paper .ksd-draft-header { border: 2px solid var(--danger); color: var(--danger); background: var(--danger-bg); padding: 6pt 8pt; font-family: var(--font); font-size: var(--fs-sm); font-weight: 600; margin: -0.5in 0 18pt; }
+.ksd-paper .ksd-break { border: 0; border-top: 1px dashed var(--border-strong); margin: 24pt -1in; }
+.ksd-paper .ksd-space-1 { height: 1in; }
+.ksd-paper .ksd-space-2 { height: 2in; }
+.ksd-paper .ksd-space-3 { height: 3in; }
+.ksd-paper .ksd-space { background: repeating-linear-gradient(135deg, transparent 0 8px, var(--gray-50) 8px 16px); }
+
+.ksd-exec { display: flex; flex-direction: column; gap: var(--sp-3); }
+.ksd-exec-summary { margin: 0; font-size: var(--fs-sm); }
+.ksd-req { display: grid; grid-template-columns: 88px 1fr; gap: 4px var(--sp-2); margin: 0; font-size: var(--fs-xs); }
+.ksd-req dt { color: var(--muted); font-weight: 600; }
+.ksd-req dd { margin: 0; color: var(--text-2); }
+.ksd-items { display: flex; flex-direction: column; gap: 6px; }
+.ksd-item { align-items: flex-start; }
+.ksd-item input { margin-top: 3px; }
+.ksd-exec .estate-grid { grid-template-columns: 1fr 1fr; }
+.ksd-files { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ksd-sources, .ksd-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-sm); }
+.ksd-source-note { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+.ksd-approve { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 640px; }
+.ksd-approve .spacer { flex: 1; }
+
+@media (max-width: 1100px) {
+  .ksd-view { grid-template-columns: 1fr; }
+  .ksd-paper-wrap { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .ksd-paper { padding: .5in .4in; font-size: 11pt; }
+  .ksd-paper .ksd-draft-header { margin-top: 0; }
+  .ksd-w { grid-template-columns: 1fr; }
+}

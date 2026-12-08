@@ -537,6 +537,29 @@ CREATE TABLE IF NOT EXISTS estate_emergency_cards (
 );
 
 -- [drafting]
+-- Extra facts about each estate_drafts row: the resolved document (blocks JSON, so the HTML and the
+-- Word file always match), the hash of the client data it was built from (stale detection), the
+-- options chosen, and the real-estate asset for a transfer-on-death deed.
+CREATE TABLE IF NOT EXISTS estate_draft_meta (
+  draft_id INTEGER PRIMARY KEY REFERENCES estate_drafts(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  asset_id INTEGER REFERENCES estate_assets(id) ON DELETE SET NULL,
+  options TEXT NOT NULL DEFAULT '{}',
+  data_hash TEXT NOT NULL,
+  blocks TEXT NOT NULL DEFAULT '[]',
+  placeholders INTEGER NOT NULL DEFAULT 0,
+  sources TEXT NOT NULL DEFAULT '[]'
+);
+-- Who did what to a draft, and when (generated, regenerated, approved, saved, status changes).
+CREATE TABLE IF NOT EXISTS estate_draft_events (
+  id INTEGER PRIMARY KEY,
+  draft_id INTEGER NOT NULL REFERENCES estate_drafts(id) ON DELETE CASCADE,
+  at TEXT NOT NULL,
+  user_id INTEGER REFERENCES users(id),
+  action TEXT NOT NULL,
+  detail TEXT
+);
+CREATE INDEX IF NOT EXISTS estate_draft_events_draft ON estate_draft_events(draft_id, id);
 
 -- [administration]
 
