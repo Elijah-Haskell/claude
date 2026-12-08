@@ -583,4 +583,47 @@ CREATE TABLE IF NOT EXISTS estate_timeline_meta (
 );
 
 -- [sync]
+-- A field where both Lawdesk and Clio/WealthCounsel changed since the last sync, waiting for a person
+-- to choose (status open), or a change applied automatically and kept for the audit trail.
+CREATE TABLE IF NOT EXISTS estate_sync_conflicts (
+  id INTEGER PRIMARY KEY,
+  household_id INTEGER NOT NULL REFERENCES estate_households(id) ON DELETE CASCADE,
+  system TEXT NOT NULL,
+  entity TEXT NOT NULL,                     -- person
+  local_id INTEGER NOT NULL,
+  remote_id TEXT NOT NULL,
+  field TEXT NOT NULL,                      -- firstName, email, phone, address, dob ...
+  ours TEXT,                                -- JSON
+  theirs TEXT,                              -- JSON
+  ours_at TEXT,
+  theirs_at TEXT,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','kept_ours','took_theirs')),
+  created_at TEXT NOT NULL,
+  resolved_at TEXT,
+  resolved_by INTEGER REFERENCES users(id)
+);
+CREATE INDEX IF NOT EXISTS estate_sync_conflicts_household ON estate_sync_conflicts(household_id, status);
+
+-- The values both sides agreed on at the last sync, per link (JSON), for three-way comparison.
+CREATE TABLE IF NOT EXISTS estate_sync_base (
+  link_id INTEGER PRIMARY KEY REFERENCES estate_sync_links(id) ON DELETE CASCADE,
+  vals TEXT NOT NULL DEFAULT '{}'
+);
+
+-- Clio webhook subscriptions. The URL carries a random token; the hook secret Clio sends in the
+-- handshake is stored encrypted (ESTATE_DATA_KEY) and used to check X-Hook-Signature.
+CREATE TABLE IF NOT EXISTS estate_sync_webhooks (
+  id INTEGER PRIMARY KEY,
+  system TEXT NOT NULL DEFAULT 'clio',
+  model TEXT NOT NULL,                      -- contact, matter, task
+  url_token TEXT NOT NULL UNIQUE,
+  remote_id TEXT,
+  secret_enc TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','active','failed','deleted')),
+  expires_at TEXT,
+  created_at TEXT NOT NULL,
+  renewed_at TEXT,
+  last_event_at TEXT,
+  last_error TEXT
+);
 `;

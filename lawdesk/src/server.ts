@@ -16,6 +16,7 @@ import { matchPath, type Ctx, type Route } from "./http.ts";
 import type { ISODate } from "./dates.ts";
 import { modules, type Module } from "./modules.ts";
 import { startEmailWorker } from "./email/worker.ts";
+import { startEstateSyncScheduler } from "./estate/sync/scheduler.ts";
 import { assertMatterAccess, authenticate, authorize, clientIp, isSecure } from "./auth/guard.ts";
 import { SCHEMA as AUTH_SCHEMA } from "./auth/schema.ts";
 
@@ -249,8 +250,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   });
   // Sends queued email and notices once a minute. Not started by createServer, so tests drive it themselves.
   const email = process.env.LAWDESK_EMAIL_WORKER === "0" ? null : startEmailWorker(db);
+  // Clio/WealthCounsel sync: webhook renewal, polling, automatic pushes (does nothing until the firm turns sync on).
+  const estateSync = process.env.LAWDESK_SYNC_WORKER === "0" ? null : startEstateSyncScheduler(db);
   const stop = () => {
     email?.stop();
+    estateSync?.stop();
     server.close(() => process.exit(0));
   };
   process.on("SIGINT", stop);

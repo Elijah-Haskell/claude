@@ -15,6 +15,7 @@ import { seedQuestionnaire } from "./questionnaire/seed.ts";
 import { seedAcquisition } from "./acquisition/seed.ts";
 import { seedDrafting } from "./drafting/seed.ts";
 import { seedAdministration } from "./timeline/demo.ts";
+import { seedEstateSync } from "./sync/seed.ts";
 
 export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: number; riley?: number; sam?: number } }) {
   const est = new Estate(db);
@@ -154,5 +155,6 @@ export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: numb
   seedDrafting(db, { householdId: hayes.id, personId: robert.id, userId: opts.users.jordan, today: t });
   seedAdministration(db, { today: t, users: opts.users, hayes: hayes.id, olsen: olsen.id });
   // [sync seed]
+  seedEstateSync(db, { hayes: hayes.id });
   return { hayes: hayes.id, olsen: olsen.id };
 }
