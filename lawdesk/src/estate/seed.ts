@@ -154,7 +154,6 @@ export function seedEstate(db: DB, opts: { today: ISODate; users: { jordan: numb
   seedAcquisition(db, { householdId: hayes.id, userId: opts.users.jordan, today: t });
   seedDrafting(db, { householdId: hayes.id, personId: robert.id, userId: opts.users.jordan, today: t });
   seedAdministration(db, { today: t, users: opts.users, hayes: hayes.id, olsen: olsen.id });
-  // [sync seed]
   seedEstateSync(db, { hayes: hayes.id });
   return { hayes: hayes.id, olsen: olsen.id };
 }
