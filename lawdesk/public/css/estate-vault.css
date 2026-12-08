@@ -1,0 +1,80 @@
+/* Estate vault and Import data tabs. Uses only the tokens defined in app.css. */
+
+/* ---------------------------------------------------------------- vault */
+.vault-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vault-title .muted { font-size: var(--fs-xs); }
+.vault-release, .vault-file { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.vault-release .muted, .vault-file .muted { font-size: var(--fs-xs); }
+.vault-file a { word-break: break-word; }
+.vault-actions { display: flex; gap: var(--sp-1); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.vault-export { justify-content: flex-start; gap: var(--sp-2); }
+.vault-recipients { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); max-height: 220px; overflow-y: auto; }
+.vault-progress:empty { display: none; }
+.vault-progress { margin-top: var(--sp-3); }
+.vault-usage .progress { margin: var(--sp-1) 0; }
+.vault-usage .progress-bar { width: 100%; }
+
+.vault-preview-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; margin-bottom: var(--sp-3); }
+.vault-toggles { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+.vault-toggle { padding: var(--sp-1) var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface); }
+.vault-preview-bar + .callout { margin-bottom: var(--sp-3); }
+.vault-recipient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-3); }
+.vault-recipient { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-3); background: var(--surface); }
+.vault-recipient header { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); align-items: baseline; margin-bottom: var(--sp-2); }
+.vault-recipient header .muted { font-size: var(--fs-xs); flex: 1 1 100%; order: 3; }
+.vault-recipient header .pill { margin-left: auto; }
+.vault-recipient-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.vault-recipient-items li { display: grid; grid-template-columns: 10px 1fr auto; gap: var(--sp-2); align-items: start; font-size: var(--fs-sm); }
+.vault-recipient-items li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vault-when { font-size: var(--fs-xs); }
+.vault-dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--border-strong); margin-top: 6px; }
+.vault-recipient-items li.is-released .vault-dot { background: var(--success); }
+.vault-page > .callout { margin: 0; }
+.vault-recipient-grid + .callout { margin-top: var(--sp-3); }
+
+.vault-cards { display: flex; flex-direction: column; }
+.vault-card-row { display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; flex-wrap: wrap; padding: var(--sp-2) 0; }
+.vault-card-row + .vault-card-row { border-top: 1px solid var(--border); }
+.vault-card-row > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.vault-card-row .muted { font-size: var(--fs-xs); }
+
+/* ---------------------------------------------------------------- import */
+.acq-form { display: flex; flex-direction: column; gap: var(--sp-3); }
+.acq-buttons { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.acq-small { font-size: var(--fs-xs); margin: 0; }
+.acq-h { font-size: var(--fs-md); margin: var(--sp-2) 0 0; }
+.acq-warning { font-size: var(--fs-sm); color: var(--text-2); margin: 0 0 var(--sp-2); }
+.acq-inline { display: flex; gap: var(--sp-2); align-items: flex-end; }
+.acq-inline .field { max-width: 160px; }
+.acq-preview:empty { display: none; }
+.acq-preview { display: flex; flex-direction: column; gap: var(--sp-3); border-top: 1px solid var(--border); padding-top: var(--sp-3); }
+.acq-mapping summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); }
+.acq-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-2); }
+.acq-mini { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
+.acq-mini li { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
+.acq-links { margin: var(--sp-1) 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); }
+.acq-links .muted { font-size: var(--fs-xs); }
+.acq-property + .acq-property { border-top: 1px solid var(--border); padding-top: var(--sp-3); }
+.acq-head { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.acq-head .spacer, .acq-review-bar .spacer { flex: 1; }
+
+.acq-review { display: flex; flex-direction: column; gap: var(--sp-3); }
+.acq-review-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; font-size: var(--fs-sm); color: var(--text-2); position: sticky; top: 0; background: var(--surface); padding: var(--sp-2) 0; z-index: 1; border-bottom: 1px solid var(--border); }
+.acq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.acq-item { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2); background: var(--surface); }
+.acq-item.is-accepted { border-color: var(--success-border); background: var(--success-bg); }
+.acq-item.is-rejected { opacity: 0.65; }
+.acq-title { flex: 1 1 200px; min-width: 0; word-break: break-word; }
+.acq-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-1) var(--sp-4); margin: 0; font-size: var(--fs-sm); }
+.acq-details div { display: flex; flex-direction: column; min-width: 0; }
+.acq-details dt { color: var(--muted); font-size: var(--fs-xs); }
+.acq-details dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.acq-evidence { margin: 0; padding: var(--sp-2) var(--sp-3); border-left: 3px solid var(--border-strong); background: var(--surface-2); font-family: var(--mono); font-size: var(--fs-xs); white-space: pre-wrap; word-break: break-word; }
+.acq-evidence .field-label { font-family: var(--font); }
+.acq-note { margin: 0; font-size: var(--fs-sm); color: var(--text-2); }
+.acq-actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .vault-recipient-grid { grid-template-columns: 1fr; }
+  .acq-inline { flex-wrap: wrap; }
+}

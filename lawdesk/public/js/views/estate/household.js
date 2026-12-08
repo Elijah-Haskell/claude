@@ -13,6 +13,7 @@ import "./tabs/assets.js";
 import "./tabs/digital.js";
 import "./tabs/questionnaire.js";
 import "./tabs/vault.js";
+import "./tabs/import.js";
 import "./tabs/drafting.js";
 import "./tabs/administration.js";
 import "./tabs/timeline.js";

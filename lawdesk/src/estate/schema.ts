@@ -495,6 +495,39 @@ CREATE TABLE IF NOT EXISTS estate_sync_settings (
 -- [questionnaire]
 
 -- [acquisition]
+-- Firm-wide settings for the vault and data acquisition (AI extraction switch, storage limit).
+CREATE TABLE IF NOT EXISTS estate_acq_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,                      -- JSON
+  updated_by INTEGER REFERENCES users(id),
+  updated_at TEXT NOT NULL
+);
+
+-- Bank links made through Plaid. The access token is encrypted (crypto.ts); never sent to the browser.
+CREATE TABLE IF NOT EXISTS estate_plaid_items (
+  id INTEGER PRIMARY KEY,
+  household_id INTEGER NOT NULL REFERENCES estate_households(id) ON DELETE CASCADE,
+  item_id TEXT NOT NULL,
+  access_token_enc TEXT NOT NULL,
+  institution TEXT,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  last_pulled_at TEXT,
+  removed_at TEXT,
+  UNIQUE (household_id, item_id)
+);
+
+-- Emergency cards: the QR code on a printed card opens /api/estate/emergency/<token>.
+CREATE TABLE IF NOT EXISTS estate_emergency_cards (
+  id INTEGER PRIMARY KEY,
+  household_id INTEGER NOT NULL REFERENCES estate_households(id) ON DELETE CASCADE,
+  person_id INTEGER NOT NULL REFERENCES estate_people(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  medical_notes TEXT,                       -- allergies, conditions: printed only if the client agrees
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  revoked_at TEXT
+);
 
 -- [drafting]
 
